@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LovePages Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1c0e13;--card-bg:rgba(255,255,255,0.04);--border:rgba(230,130,120,0.2);
+  --rose:#e8647a;--peach:#f4a27e;--cream:#fef2ec;--soft:#f9d4cb;--mauve:#a0526a;--gold:#d4a96a;--text:#fef0ea;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 0%,rgba(232,100,122,0.12),transparent 60%),radial-gradient(ellipse 60% 50% at 80% 100%,rgba(244,162,126,0.1),transparent 60%);pointer-events:none;z-index:0;}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.particle{position:absolute;opacity:0;animation:floatUp linear infinite;color:var(--rose);}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:0;}10%{opacity:0.5;}90%{opacity:0.2;}100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}}
+header{position:relative;z-index:10;text-align:center;padding:50px 20px 28px;}
+.logo-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(232,100,122,0.12);border:1px solid rgba(232,100,122,0.28);border-radius:50px;padding:5px 16px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--soft);margin-bottom:16px;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(34px,8vw,70px);line-height:1.05;background:linear-gradient(135deg,#fce4d6 0%,#e8647a 45%,#d4a96a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;}
+.tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(14px,3vw,18px);color:rgba(254,240,234,0.52);letter-spacing:.5px;}
+.section-divider{position:relative;z-index:10;text-align:center;padding:6px 20px 22px;}
+.section-divider span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:rgba(254,240,234,0.28);letter-spacing:2px;}
+.grid-container{position:relative;z-index:10;max-width:1100px;margin:0 auto;padding:0 14px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+@media(max-width:500px){.grid-container{grid-template-columns:1fr 1fr;gap:10px;}}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:17px;padding:20px 16px;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,100,122,0.1),transparent);opacity:0;transition:opacity .3s;}
+.card:hover,.card:active{transform:translateY(-5px) scale(1.02);border-color:rgba(232,100,122,0.45);box-shadow:0 16px 38px rgba(232,100,122,0.17);}
+.card:hover::after{opacity:1;}
+.card-emoji{font-size:28px;margin-bottom:9px;display:block;}
+.card-number{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:4px;}
+.card-title{font-family:'Playfair Display',serif;font-size:16px;color:var(--cream);margin-bottom:5px;line-height:1.3;}
+.card-desc{font-size:12px;color:rgba(254,240,234,0.48);line-height:1.5;}
+.card-tag{display:inline-block;margin-top:11px;background:rgba(232,100,122,0.13);color:var(--soft);border-radius:20px;padding:3px 10px;font-size:10px;letter-spacing:1px;text-transform:uppercase;}
+@media(max-width:500px){.card{padding:14px 12px;}.card-emoji{font-size:24px;}.card-title{font-size:13px;}.card-desc{display:none;}}
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,3,6,0.88);z-index:1000;backdrop-filter:blur(8px);align-items:flex-end;justify-content:center;}
+.modal-overlay.active{display:flex;}
+@media(min-width:600px){.modal-overlay{align-items:center;padding:20px;}}
+.modal{background:linear-gradient(160deg,#221018 0%,#180c12 100%);border:1px solid rgba(232,100,122,0.2);border-radius:24px 24px 0 0;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;padding:26px 18px 30px;position:relative;animation:slideUp .4s cubic-bezier(.34,1.56,.64,1);}
+@media(min-width:600px){.modal{border-radius:24px;animation:modalIn .35s cubic-bezier(.34,1.56,.64,1);}}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes modalIn{from{transform:scale(.88) translateY(22px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+.modal::-webkit-scrollbar{width:3px;}.modal::-webkit-scrollbar-thumb{background:var(--rose);border-radius:3px;}
+.modal-handle{width:38px;height:4px;background:rgba(232,100,122,0.28);border-radius:4px;margin:0 auto 18px;}
+.modal-close{position:absolute;top:13px;right:13px;background:rgba(232,100,122,0.1);border:1px solid rgba(232,100,122,0.22);color:var(--soft);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.modal-close:hover{background:var(--rose);color:white;}
+.modal-icon{font-size:36px;margin-bottom:8px;text-align:center;display:block;}
+.modal-title{font-family:'Playfair Display',serif;font-size:21px;text-align:center;background:linear-gradient(135deg,var(--cream),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:3px;}
+.modal-subtitle{text-align:center;color:rgba(254,240,234,0.4);font-size:12px;margin-bottom:20px;font-style:italic;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);margin-bottom:5px;font-weight:500;}
+.form-group input,.form-group textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(232,100,122,0.17);border-radius:10px;padding:10px 13px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;transition:border-color .2s;outline:none;-webkit-appearance:none;appearance:none;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--rose);background:rgba(232,100,122,0.06);}
+.form-group textarea{resize:vertical;min-height:76px;line-height:1.5;}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(254,240,234,0.2);}
+.samples-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(232,100,122,0.55);margin-bottom:5px;margin-top:7px;}
+.samples{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:3px;}
+.chip{padding:4px 10px;background:rgba(232,100,122,0.09);border:1px solid rgba(232,100,122,0.2);border-radius:20px;font-size:11px;color:var(--soft);cursor:pointer;transition:all .18s;white-space:nowrap;-webkit-tap-highlight-color:transparent;}
+.chip:hover,.chip:active{background:rgba(232,100,122,0.28);border-color:var(--rose);color:white;}
+.color-label{font-size:11px;color:rgba(232,100,122,0.55);margin-top:4px;margin-bottom:7px;letter-spacing:1px;text-transform:uppercase;}
+.color-swatches{display:flex;gap:10px;flex-wrap:wrap;}
+.swatch{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;flex-shrink:0;}
+.swatch.selected{border-color:white;transform:scale(1.16);}
+.swatch-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.swatch-name{font-size:11px;color:rgba(254,240,234,0.4);margin-left:4px;}
+.generate-btn{width:100%;background:linear-gradient(135deg,#e8647a,#a0526a);border:none;border-radius:12px;padding:14px;color:white;font-family:'Playfair Display',serif;font-size:16px;cursor:pointer;transition:all .3s;margin-top:10px;-webkit-tap-highlight-color:transparent;}
+.generate-btn:hover,.generate-btn:active{transform:translateY(-2px);box-shadow:0 10px 26px rgba(232,100,122,0.38);}
+/* RESULT */
+.result-panel{display:none;position:fixed;inset:0;background:#0e060a;z-index:2000;flex-direction:column;}
+.result-panel.active{display:flex;}
+.result-header{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:rgba(232,100,122,0.07);border-bottom:1px solid rgba(232,100,122,0.14);flex-shrink:0;flex-wrap:wrap;gap:7px;}
+.result-header-title{font-family:'Playfair Display',serif;font-size:15px;color:var(--cream);display:flex;align-items:center;gap:7px;}
+.result-actions{display:flex;gap:7px;}
+.result-btn{padding:7px 14px;border-radius:8px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;transition:all .2s;-webkit-tap-highlight-color:transparent;}
+.btn-back{background:rgba(255,255,255,0.08);color:var(--cream);border:1px solid rgba(255,255,255,0.14);}
+.btn-back:hover{background:rgba(255,255,255,0.14);}
+.btn-copy{background:rgba(255,255,255,0.08);color:var(--soft);border:1px solid rgba(255,255,255,0.15);}
+.btn-copy:hover{background:rgba(255,255,255,0.15);}
+.btn-download{background:linear-gradient(135deg,var(--rose),var(--mauve));color:white;box-shadow:0 4px 13px rgba(232,100,122,0.28);}
+.btn-download:hover,.btn-download:active{transform:translateY(-1px);}
+.result-iframe{flex:1;border:none;width:100%;background:white;}
+/* LOADING */
+.loading-overlay{display:none;position:fixed;inset:0;background:rgba(10,3,6,0.96);z-index:3000;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+.loading-overlay.active{display:flex;}
+.loading-heart{font-size:42px;animation:hb .75s ease-in-out infinite;}
+@keyframes hb{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+.loading-text{font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--soft);text-align:center;}
+.loading-bar{width:170px;height:3px;background:rgba(232,100,122,0.17);border-radius:3px;overflow:hidden;}
+.loading-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:3px;animation:lb 2.4s ease-in-out forwards;}
+@keyframes lb{to{width:100%;}}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--mauve);border-radius:3px;}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<header>
+  <div class="logo-badge">💌 LovePages Studio</div>
+  <h1>Create Romance</h1>
+  <p class="tagline">Turn your feelings into beautiful, personalized web pages</p>
+</header>
+<div class="section-divider"><span>— choose your love story —</span></div>
+<div class="grid-container" id="cardGrid"></div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="overlayClick(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <span class="modal-icon" id="modalIcon"></span>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-subtitle" id="modalSubtitle"></p>
+    <div id="modalForm"></div>
+    <button class="generate-btn" onclick="generatePage()">✨ Generate My Love Page</button>
+  </div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay"></div>
+
+<div class="result-panel" id="resultPanel">
+  <div class="result-header">
+    <div class="result-header-title">💌 <span id="resultTitle">Your Love Page</span></div>
+    <div class="result-actions">
+      <button class="result-btn btn-back" onclick="closeResult()">← Back</button>
+      <button class="result-btn btn-copy" onclick="copyHTML()" id="copyBtn">⎘ Copy HTML</button>
+      <button class="result-btn btn-download" onclick="downloadPage()">⬇ Download</button>
+    </div>
+  </div>
+  <iframe class="result-iframe" id="resultIframe" sandbox="allow-scripts allow-same-origin"></iframe>
+</div>
+
+<script>
+const SAMPLES={
+  yourName:['Arjun','Rahul','Dev','Rohan','Karan','Ishan'],
+  partnerName:['Priya','Sneha','Aisha','Meera','Riya','Ananya'],
+  howMet:['We met at college during a rainy afternoon — I bumped into you and somehow never left.','Through a mutual friend at a party where neither of us wanted to be.','In a coffee shop. You were reading my favorite book.','Online, when you sent the most unexpected message at 2am.'],
+  firstChat:['You texted first — about the most random thing. I replied instantly and pretended I wasn\'t excited.','We talked for 4 hours straight and I forgot to eat dinner.','You sent a meme. I sent one back. We haven\'t stopped talking since.','That first call was supposed to be 10 minutes. It was 3 hours.'],
+  firstDate:['We went to that little café near the park. I was nervous the whole time but didn\'t want it to end.','A walk along the beach. Simple and perfect.','Movie night at your place. I barely watched the film.','We got ice cream and walked around the city for hours.'],
+  specialMemory:['The night we stayed up till 4am just talking about everything and nothing.','That road trip where we got lost and didn\'t even care.','The evening you surprised me when I had the worst day.','When we laughed so hard we couldn\'t breathe — over something completely silly.'],
+  today:['And here we are — still choosing each other, every single day.','Today, I love you more than yesterday. And that keeps being true.','Every chapter with you has been my favorite. I can\'t wait for what comes next.','We\'ve come so far. And I\'m so glad it\'s been with you.'],
+  password:['14feb2024','ourplace','sunshine','firstkiss','forever'],
+  passwordHint:['The date we first held hands…','The nickname only I call you…','The name of the place we first met…','Our favorite word together…'],
+  loveMessage:['My dearest,\n\nEvery word I\'ve ever wanted to say to you lives in this letter. From the moment I met you, everything changed — quietly, beautifully. You are my favorite person in the world.\n\nI love the way you laugh. I love how you make ordinary moments feel like magic. I love that I get to call you mine.\n\nForever yours 💗','To the one who changed everything,\n\nI never knew love could feel like this — like coming home, like breathing easier.\n\nYou are my greatest adventure and my safest place.\n\nWith all my heart 💕'],
+  galleryTitle:['Our Favorite Memories 🌸','Our Little World 💕','A Story Called Us ✨','The Best Moments 🌹'],
+  mem1:['First movie together 🎬','The day we met 🌟','Our first coffee date ☕'],
+  mem2:['The day we laughed for no reason 😂','Late night talks on the phone 🌙','Our first road trip 🚗'],
+  mem3:['That rainy evening walk ☔','When you cooked for me 🍜','Our favorite restaurant 🌮'],
+  mem4:['The day everything changed 💫','Our first photo together 📸','When you held my hand first 🤝'],
+  mem5:['Our inside jokes 😄','That concert night 🎵','The park where we talked for hours 🌳'],
+  mem6:['One year of us 🎉','The surprise you planned 🎁','Our happiest selfie 🤳'],
+  reasons:['Your smile\nThe way you care\nYou make boring days fun\nYour laugh when something surprises you\nHow you hold my hand\nYour voice at midnight\nThe way you say my name\nYour kindness to strangers\nHow you remember small things\nYour eyes when you\'re happy\nThe warmth you bring everywhere\nYou make me feel seen\nYour patience with me\nThe way you hug me back\nThat you chose me too','Your morning voice\nThe way you smile at your phone\nHow you always know what I need\nYour passion for what you love\nYou make me brave\nYour warmth\nYou make ordinary days extraordinary\nYour laugh — the loud one\nThe way you believe in me\nThat you are you'],
+  closingMsg:['…and a million more reasons every single day. 💫','The list is infinite. Just like how much I love you.','…I could go on forever. And I plan to. 💕'],
+  mainMsg:['If you\'re feeling sad right now, this is for you.','Rough day? Click the button below.','Whenever you need a hug, I\'m sending one your way.'],
+  hugMsg:['I wish I could hug you right now. You are loved more than you know. 💗','Even from far away, I am thinking of you. You are never alone.','This virtual hug comes with my whole heart. I\'m here. Always.'],
+  extraNote:['Distance is just a number when the heart is close.','I carry you with me wherever I go.','Miles apart, hearts together. 💕'],
+  scenario:['It\'s our perfect date night. What do we do?','We have a whole free Sunday together. How do we spend it?','It\'s raining outside. What\'s our plan?'],
+  opt1:['Go for ice cream 🍦','Cook together at home 🍳','Watch the sunset 🌅'],
+  res1:['You chose ice cream! Classic us. You always make simple moments feel magical.','Cooking together while laughing and making a mess — that\'s our kind of perfect.','Watching the sunset with you always feels like a scene from our favorite movie.'],
+  opt2:['Watch a movie 🎬','Go for a long drive 🚗','Play board games 🎲'],
+  res2:['Movie night means falling asleep on your shoulder halfway through. Perfect.','Long drives with you, windows down, music up — I never want them to end.','You always cheat at board games and somehow I still let you win 😄'],
+  opt3:['Walk in the rain ☔','Stay in with hot chocolate ☕','Visit our favorite spot 📍'],
+  res3:['Walking in the rain, hand in hand. This is exactly how I imagined love would feel.','Hot chocolate, blankets, and you. What else could anyone ever need?','Back to our favorite spot — where so many memories were made.'],
+  eventName:['Our next meeting 🛫','Our anniversary 💍','The day we reunite 🤗','Your birthday 🎂'],
+  countdownMsg:['Every second brings me closer to you…','Counting down to the best moment of my year.','Time moves slowly when I\'m missing you like this.'],
+  afterMsg:['The wait is over. Today is OUR day! 🎉','Finally. I\'ve been waiting for this moment. 💕','You\'re here. That\'s all that matters. 🌸'],
+  openLine:['I have something to tell you…','Please give me a moment. This is important.','Before anything else — I need to say this.'],
+  reason:['I said things I didn\'t mean. In the heat of the moment I forgot how much you matter to me. That\'s not okay. You deserved better from me.','I wasn\'t there for you when you needed me. I was selfish and I\'m ashamed of it.','I let my ego get in the way of what matters most — you, us.'],
+  apologyMsg:['I am truly sorry. From the bottom of my heart. You deserve someone who handles their emotions better, and I promise I\'m working on being that person — for you.','Please forgive me. I know I have no right to ask, but I\'m asking anyway because you mean everything to me.','I\'m sorry. Two small words that carry all of me right now.'],
+  closingLine:['You mean too much to me to ever lose.','I choose you — even when I\'m at my worst.','I\'d rather fight for us than give up on what we have.'],
+  meterTitle:['Official Love Level Detector™','Certified Romance Scanner 💘','The Love-O-Meter 3000'],
+  btnText:['Check Our Love Level 💘','Scan Love Now 💓','Detect Romance ✨'],
+  warningMsg:['⚠️ Warning: Love level dangerously high. No known cure.','🚨 Alert: Off the charts. Recommend immediate hug.','💥 SYSTEM OVERLOAD: Too much love detected.'],
+  funFact:['Scientists confirm: this love breaks all records. 🏆','Medical note: side effects include butterflies, blushing, and smiling at your phone.','This result has been certified by 7 billion hearts. 💕'],
+  mainTitle:['A Simple Page For You ✨','Something I Hid Just For You 🌸','Look Closer… 💕'],
+  secret1:['You are the best thing that ever happened to me.','I fall a little more in love with you every single day.','Out of everyone in the world, I\'d still choose you.'],
+  secret2:['I still get butterflies when I see your name on my phone.','The sound of your laugh is my favorite sound in the world.','You make me want to be a better person.'],
+  secret3:['I choose you. Every single day.','I love you more than I know how to say.','You are my home.'],
+  secret4:['Remember that thing only we find funny? Yeah. Still our best joke.','That one inside joke that makes us laugh every time without fail.','Nobody else would get it — but we do. That\'s the whole point.'],
+  distanceMsg:['Even though miles separate us, every moment I think of you feels like home.','Distance is real. But so is this love. And this love is bigger.','I carry you with me everywhere. Always.'],
+  introMsg:['From the moment I met you, something changed. Something quiet and certain and good.','I\'ve been trying to find the right words for a while now. I think I finally have them.','There\'s something I\'ve been wanting to ask you — and today feels like the day.'],
+  memories:['Remember that evening when we sat and talked for hours? I knew then. I knew it was you.','There was this one moment — I looked at you, and everything just clicked.','It was the small things. The way you laughed. The way you listened. I noticed every one.'],
+  question:['Will you be my girlfriend? 💍','Will you be mine? 🌹','Will you be my person? 💕'],
+  yesMsg:['YES!! You just made me the happiest person in the world! 🥹💕','I\'ve been hoping you\'d say yes. This is the best moment. 🌸','I\'m literally smiling so hard right now. You and me — officially. 💗'],
+  openLineMood:['If today was hard, this is for you. 🌸','Feeling low? I made this just for you.','Rough day? Come here. Let me fix that. 💛'],
+  compliments:['You are stronger than you know\nYou light up every room you enter\nYou are my favorite person\nYour smile could fix the worst day\nI am so lucky to have you\nYou deserve the world\nYou make everything better just by being there\nThe world is genuinely better with you in it','You are enough, exactly as you are\nYour kindness is one of the most beautiful things about you\nYou make people feel seen and loved\nYou are braver than you believe\nI admire you more than I say\nYou matter. Deeply.'],
+  closingHug:['No matter what today was like, tomorrow I am still here. Still yours. 💛','I\'m proud of you for getting through today. Rest now.','You are never going through anything alone. I\'m always here.'],
+  headerMsg:['A little something for you, every day. 💌','Open this whenever you need a reminder.','One message, every day — just from me to you.'],
+  messages:['You matter to me.\nYou make life brighter.\nI am lucky to have you.\nYou are my favorite thought.\nToday and every day, I choose you.\nYou are worth every second.\nMy day is better because of you.\nYou are loved beyond measure.\nSomeone is thinking about you right now.\nYou deserve all the good things.','Good morning, beautiful soul.\nYou did great yesterday — today will be better.\nI\'m grateful for you.\nYou bring joy just by existing.\nI hope today treats you as well as you deserve.\nYou are exactly enough.\nThinking of you always.\nI miss you. Text me.\nYou are my favorite thing.\nI love you. That\'s today\'s reminder.']
+};
+
+const pages=[
+  {id:'quiz',emoji:'💘',number:'01',title:'Love Quiz',desc:'A playful quiz where no matter what they answer, love always wins.',tag:'Playful',subtitle:'Customize your adorable love quiz',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Arjun',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Priya',samples:'partnerName'},{id:'q1',label:'Question 1',type:'text',placeholder:'Who loves whom more?',default:'Who loves whom more?'},{id:'q2',label:'Question 2',type:'text',placeholder:'Who is the cutest?',default:'Who is the cutest?'},{id:'q3',label:'Question 3',type:'text',placeholder:'Who misses the other more?',default:'Who misses the other more?'},{id:'finalMsg',label:'Final Result Message',type:'text',placeholder:'You both are crazy in love!',default:'You both are crazy in love! 💕'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'timeline',emoji:'📖',number:'02',title:'Our Story Timeline',desc:'A scrollable journey through your most precious relationship milestones.',tag:'Emotional',subtitle:'Map the milestones of your love story',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Rahul',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Sneha',samples:'partnerName'},{id:'howMet',label:'How You Met',type:'textarea',placeholder:'We met at college…',samples:'howMet'},{id:'firstChat',label:'First Chat Memory',type:'textarea',placeholder:'You texted first…',samples:'firstChat'},{id:'firstDate',label:'First Date Memory',type:'textarea',placeholder:'We went to that little café…',samples:'firstDate'},{id:'specialMemory',label:'Most Special Memory',type:'textarea',placeholder:'The night we stayed up till 4am…',samples:'specialMemory'},{id:'today',label:"Today's Message",type:'textarea',placeholder:'And here we are…',samples:'today'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'letter',emoji:'🔐',number:'03',title:'Secret Love Letter',desc:'Password-protected page that unlocks a hidden love message.',tag:'Mysterious',subtitle:'Create a secret message only they can unlock',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Kabir',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Naina',samples:'partnerName'},{id:'password',label:'Secret Password',type:'text',placeholder:'e.g. 14feb2024',samples:'password'},{id:'passwordHint',label:'Password Hint',type:'text',placeholder:'The date we first held hands…',samples:'passwordHint'},{id:'loveMessage',label:'Your Love Letter',type:'textarea',placeholder:'My dearest…',samples:'loveMessage'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'gallery',emoji:'🖼️',number:'04',title:'Memory Gallery',desc:'A digital scrapbook of your favorite shared memories with captions.',tag:'Nostalgic',subtitle:'Build your digital memory scrapbook',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Dev',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Aisha',samples:'partnerName'},{id:'galleryTitle',label:'Gallery Title',type:'text',placeholder:'Our Favorite Memories 🌸',samples:'galleryTitle'},{id:'mem1',label:'Memory 1',type:'text',placeholder:'First movie together',samples:'mem1'},{id:'mem2',label:'Memory 2',type:'text',placeholder:'The day we laughed for no reason',samples:'mem2'},{id:'mem3',label:'Memory 3',type:'text',placeholder:'Late night drive',samples:'mem3'},{id:'mem4',label:'Memory 4',type:'text',placeholder:'That rainy coffee shop day',samples:'mem4'},{id:'mem5',label:'Memory 5',type:'text',placeholder:'When you cooked for me first',samples:'mem5'},{id:'mem6',label:'Memory 6',type:'text',placeholder:'Our first photo together',samples:'mem6'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'reasons',emoji:'🌹',number:'05',title:'365 Reasons I Love You',desc:'Scroll through an endless list of beautiful reasons.',tag:'Romantic',subtitle:'Write your reasons to love them',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Vikram',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Meera',samples:'partnerName'},{id:'reasons',label:'Reasons (one per line)',type:'textarea',placeholder:'Your smile\nThe way you care…',samples:'reasons'},{id:'closingMsg',label:'Closing Message',type:'text',placeholder:'…and a million more reasons every day.',samples:'closingMsg'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'hug',emoji:'🫂',number:'06',title:'Virtual Hug Page',desc:'Click a button, receive a digital hug. Perfect for distance and hard days.',tag:'Comforting',subtitle:'Send a virtual hug across the miles',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Rohan',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Kavya',samples:'partnerName'},{id:'mainMsg',label:'Opening Message',type:'text',placeholder:'If you are feeling sad, click the button.',samples:'mainMsg'},{id:'hugMsg',label:'Hug Message (after clicking)',type:'textarea',placeholder:'I wish I could hug you right now…',samples:'hugMsg'},{id:'extraNote',label:'Extra Sweet Note',type:'text',placeholder:'Distance is just a number…',samples:'extraNote'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'story',emoji:'🌙',number:'07',title:'Choose Your Love Path',desc:'An interactive mini love story where every path leads to something sweet.',tag:'Interactive',subtitle:'Design your interactive love adventure',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Nikhil',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Tara',samples:'partnerName'},{id:'scenario',label:'Date Night Scenario',type:'text',placeholder:"It's our perfect date night…",samples:'scenario'},{id:'opt1',label:'Option 1',type:'text',placeholder:'Go for ice cream',samples:'opt1'},{id:'res1',label:'Result for Option 1',type:'textarea',placeholder:'You chose ice cream!',samples:'res1'},{id:'opt2',label:'Option 2',type:'text',placeholder:'Watch a movie',samples:'opt2'},{id:'res2',label:'Result for Option 2',type:'textarea',placeholder:'Movie night!',samples:'res2'},{id:'opt3',label:'Option 3',type:'text',placeholder:'Walk in the rain',samples:'opt3'},{id:'res3',label:'Result for Option 3',type:'textarea',placeholder:'Walking in the rain…',samples:'res3'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'countdown',emoji:'⏳',number:'08',title:'Countdown Timer',desc:'Count down to your next meeting, anniversary, or any special moment.',tag:'Long Distance',subtitle:'Build your special countdown',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Aditya',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Riya',samples:'partnerName'},{id:'eventName',label:'What are we counting down to?',type:'text',placeholder:'Our next meeting',samples:'eventName'},{id:'targetDate',label:'Target Date (YYYY-MM-DD)',type:'text',placeholder:'2025-12-25'},{id:'countdownMsg',label:'Message above timer',type:'text',placeholder:'Every second brings me closer to you…',samples:'countdownMsg'},{id:'afterMsg',label:'Message when date arrives',type:'text',placeholder:'The wait is over! 🎉',samples:'afterMsg'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'apology',emoji:'🌸',number:'09',title:'Apology Page',desc:'Sometimes sorry is hard to say. Let this page say it beautifully.',tag:'Heartfelt',subtitle:'Say sorry in the most sincere way',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Sameer',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Liya',samples:'partnerName'},{id:'openLine',label:'Opening Line',type:'text',placeholder:'I have something to tell you…',samples:'openLine'},{id:'reason',label:'What happened',type:'textarea',placeholder:'I said things I did not mean…',samples:'reason'},{id:'apologyMsg',label:'Your Apology',type:'textarea',placeholder:'I am truly sorry.',samples:'apologyMsg'},{id:'closingLine',label:'Closing Commitment',type:'text',placeholder:'You mean too much to me to ever lose.',samples:'closingLine'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'meter',emoji:'💯',number:'10',title:'Love Meter',desc:'A hilariously fun fake meter that always ends at 1000% love.',tag:'Funny',subtitle:'Set up your love meter for maximum fun',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Varun',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Anjali',samples:'partnerName'},{id:'meterTitle',label:'Meter Title',type:'text',placeholder:'Official Love Level Detector™',samples:'meterTitle'},{id:'btnText',label:'Button Text',type:'text',placeholder:'Check Our Love Level 💘',samples:'btnText'},{id:'warningMsg',label:'Final Warning Message',type:'text',placeholder:'⚠️ Warning: Love level dangerously high.',samples:'warningMsg'},{id:'funFact',label:'Fun Fact after result',type:'text',placeholder:'Scientists confirm: this love breaks all records.',samples:'funFact'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'hidden',emoji:'💎',number:'11',title:'Hidden Surprise Page',desc:'Looks normal. But clicking secret hearts reveals hidden messages.',tag:'Surprise',subtitle:'Hide your secret messages in plain sight',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Aryan',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Kiara',samples:'partnerName'},{id:'mainTitle',label:'Page Title',type:'text',placeholder:'A Simple Page For You ✨',samples:'mainTitle'},{id:'secret1',label:'Hidden Message 1',type:'text',placeholder:'You are the best thing that happened to me.',samples:'secret1'},{id:'secret2',label:'Hidden Message 2',type:'text',placeholder:'I still get butterflies when I see your name.',samples:'secret2'},{id:'secret3',label:'Hidden Message 3',type:'text',placeholder:'I choose you. Every single day.',samples:'secret3'},{id:'secret4',label:'Hidden Message 4 (inside joke)',type:'text',placeholder:'That one thing only we find funny…',samples:'secret4'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'ldr',emoji:'🌍',number:'12',title:'Long Distance Page',desc:'For couples across cities. Clocks, love quotes, and closeness.',tag:'Long Distance',subtitle:'Bridge the miles with this special page',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Dhruv',samples:'yourName'},{id:'yourCity',label:'Your City',type:'text',placeholder:'e.g. Mumbai'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Sara',samples:'partnerName'},{id:'partnerCity',label:"Partner's City",type:'text',placeholder:'e.g. London'},{id:'yourTimezone',label:'Your Timezone (IANA)',type:'text',placeholder:'Asia/Kolkata',default:'Asia/Kolkata'},{id:'partnerTimezone',label:"Partner's Timezone",type:'text',placeholder:'Europe/London',default:'Europe/London'},{id:'distanceMsg',label:'Your Distance Message',type:'textarea',placeholder:'Even though miles separate us…',samples:'distanceMsg'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'proposal',emoji:'💍',number:'13',title:'Proposal Page',desc:'"Will you be my girlfriend?" — with only two answers: YES and YES.',tag:'Special',subtitle:'Craft your perfect proposal moment',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Karan',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Avni',samples:'partnerName'},{id:'introMsg',label:'Opening Message',type:'textarea',placeholder:'From the moment I met you…',samples:'introMsg'},{id:'memories',label:'A Shared Memory',type:'textarea',placeholder:'Remember that evening…',samples:'memories'},{id:'question',label:'The Big Question',type:'text',placeholder:'Will you be my girlfriend? 💍',samples:'question'},{id:'yesMsg',label:'Message after they say YES',type:'textarea',placeholder:'YES!! You just made me the happiest person! 🥹',samples:'yesMsg'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'booster',emoji:'☀️',number:'14',title:'Mood Booster Page',desc:'For hard days. Click once and get flooded with love and joy.',tag:'Sweet',subtitle:'Create a smile for their hard days',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Siddharth',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Ananya',samples:'partnerName'},{id:'openLine',label:'Opening Line',type:'text',placeholder:'If today was hard, this is for you.',samples:'openLineMood'},{id:'compliments',label:'Compliments (one per line)',type:'textarea',placeholder:'You are stronger than you think…',samples:'compliments'},{id:'closingHug',label:'Final Closing Message',type:'textarea',placeholder:'No matter what today was like…',samples:'closingHug'},{id:'themeColor',label:'Theme',type:'color'}]},
+  {id:'daily',emoji:'🌤️',number:'15',title:'Daily Love Reminder',desc:'A page that shows a new love message every day. Like a love diary.',tag:'Daily',subtitle:'Set up their daily love reminder',fields:[{id:'yourName',label:'Your Name',type:'text',placeholder:'e.g. Ishan',samples:'yourName'},{id:'partnerName',label:"Partner's Name",type:'text',placeholder:'e.g. Diya',samples:'partnerName'},{id:'messages',label:'Daily Messages (one per line)',type:'textarea',placeholder:'You matter to me.\nYou make life brighter…',samples:'messages'},{id:'headerMsg',label:'Page Header Message',type:'text',placeholder:'A little something for you, every day.',samples:'headerMsg'},{id:'themeColor',label:'Theme',type:'color'}]},
+];
+
+const THEMES=[
+  {name:'Rose',sw:'linear-gradient(135deg,#e8647a,#c0516a)',bg:'#130509',primary:'#e8647a',secondary:'#c9a96e',accent:'#fef0ea',card:'rgba(232,100,122,0.07)',border:'rgba(232,100,122,0.2)'},
+  {name:'Blush',sw:'linear-gradient(135deg,#f4a0b0,#e07090)',bg:'#130309',primary:'#e07090',secondary:'#f4c0a0',accent:'#fff0f4',card:'rgba(224,112,144,0.07)',border:'rgba(224,112,144,0.2)'},
+  {name:'Mauve',sw:'linear-gradient(135deg,#9b6b8f,#7a4f70)',bg:'#0e060d',primary:'#b07898',secondary:'#d4a0b0',accent:'#f8eef4',card:'rgba(155,107,143,0.07)',border:'rgba(155,107,143,0.2)'},
+  {name:'Peach',sw:'linear-gradient(135deg,#f4a27e,#e08060)',bg:'#120804',primary:'#f4a27e',secondary:'#e8647a',accent:'#fff3ee',card:'rgba(244,162,126,0.07)',border:'rgba(244,162,126,0.2)'},
+  {name:'Gold',sw:'linear-gradient(135deg,#d4a96a,#b88840)',bg:'#0e0a02',primary:'#d4a96a',secondary:'#e8647a',accent:'#fff8ec',card:'rgba(212,169,106,0.07)',border:'rgba(212,169,106,0.2)'},
+  {name:'Violet',sw:'linear-gradient(135deg,#8b70c8,#6a50a0)',bg:'#080612',primary:'#9b78d4',secondary:'#e07090',accent:'#f0ecff',card:'rgba(139,112,200,0.07)',border:'rgba(139,112,200,0.2)'},
+];
+
+let currentPage=null,selectedTheme=THEMES[0],generatedHTML='';
+
+// Render cards
+const grid=document.getElementById('cardGrid');
+pages.forEach(p=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<span class="card-emoji">${p.emoji}</span><div class="card-number">${p.number}</div><div class="card-title">${p.title}</div><div class="card-desc">${p.desc}</div><span class="card-tag">${p.tag}</span>`;
+  c.onclick=()=>openModal(p);grid.appendChild(c);
+});
+
+// Particles
+(function(){
+  const c=document.getElementById('particles'),s=['♥','❤','💕','✦','❋','✿','·'];
+  for(let i=0;i<18;i++){const p=document.createElement('div');p.className='particle';p.textContent=s[i%s.length];p.style.left=Math.random()*100+'vw';p.style.animationDuration=(10+Math.random()*14)+'s';p.style.animationDelay=(Math.random()*12)+'s';p.style.fontSize=(8+Math.random()*12)+'px';c.appendChild(p);}
+})();
+
+function openModal(page){
+  currentPage=page;selectedTheme=THEMES[0];
+  document.getElementById('modalIcon').textContent=page.emoji;
+  document.getElementById('modalTitle').textContent=page.title;
+  document.getElementById('modalSubtitle').textContent=page.subtitle;
+  const form=document.getElementById('modalForm');form.innerHTML='';
+  page.fields.forEach(f=>{
+    if(f.type==='color'){
+      const div=document.createElement('div');
+      div.innerHTML=`<p class="color-label">Choose Theme Color</p><div class="color-swatches">${THEMES.map((tc,i)=>`<div class="swatch${i===0?' selected':''}" style="background:${tc.sw}" title="${tc.name}" onclick="pickTheme(${i})"></div>`).join('')}</div>`;
+      form.appendChild(div);return;
+    }
+    const g=document.createElement('div');g.className='form-group';
+    const inp=f.type==='textarea'?`<textarea id="${f.id}" placeholder="${f.placeholder||''}">${f.default||''}</textarea>`:`<input type="text" id="${f.id}" placeholder="${f.placeholder||''}" value="${f.default||''}">`;
+    let chips='';
+    if(f.samples&&SAMPLES[f.samples]){
+      chips=`<div class="samples-label">✦ Quick fill</div><div class="samples">${SAMPLES[f.samples].map((s,i)=>`<div class="chip" data-field="${f.id}" data-idx="${i}" onclick="fillField('${f.id}',this,${i})">${s.length>38?s.slice(0,37)+'…':s}</div>`).join('')}</div>`;
+    }
+    g.innerHTML=`<label for="${f.id}">${f.label}</label>${inp}${chips}`;
+    form.appendChild(g);
+  });
+  document.getElementById('modalOverlay').classList.add('active');
+  document.getElementById('modalBox').scrollTop=0;
+}
+
+function pickTheme(idx){selectedTheme=THEMES[idx];document.querySelectorAll('.swatch').forEach((s,i)=>s.classList.toggle('selected',i===idx));}
+
+function fillField(id,chip,idx){
+  const el=document.getElementById(id);if(!el)return;
+  const f=currentPage.fields.find(x=>x.id===id);
+  el.value=(f&&f.samples&&SAMPLES[f.samples])?SAMPLES[f.samples][idx]:(chip.textContent.replace('…',''));
+  el.focus();chip.style.background='rgba(232,100,122,0.3)';setTimeout(()=>chip.style.background='',400);
+}
+
+function closeModal(){document.getElementById('modalOverlay').classList.remove('active');}
+function overlayClick(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+function getVal(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+
+function generatePage(){
+  closeModal();showLoading();
+  setTimeout(()=>{
+    try{generatedHTML=buildPage(currentPage.id,selectedTheme);hideLoading();showResult();}
+    catch(e){console.error(e);hideLoading();alert('Something went wrong. Please try again.');}
+  },2500);
+}
+
+function showLoading(){
+  const ol=document.getElementById('loadingOverlay');ol.classList.add('active');
+  ol.innerHTML=`<div class="loading-heart">💗</div><p class="loading-text">Weaving your love story…</p><div class="loading-bar"><div class="loading-bar-fill"></div></div>`;
+}
+function hideLoading(){document.getElementById('loadingOverlay').classList.remove('active');}
+
+function showResult(){
+  document.getElementById('resultTitle').textContent=currentPage.title;
+  document.getElementById('resultPanel').classList.add('active');
+  document.getElementById('resultIframe').srcdoc=generatedHTML;
+}
+function closeResult(){document.getElementById('resultPanel').classList.remove('active');}
+
+function downloadPage(){
+  const filename=(currentPage.id)+'-love-page.html';
+  // Method 1: Blob URL (best, works on desktop)
+  try{
+    const blob=new Blob([generatedHTML],{type:'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=filename;a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{URL.revokeObjectURL(url);document.body.removeChild(a);},1000);
+    showDownloadToast('✅ Downloading '+filename);
+    return;
+  }catch(e1){console.warn('Blob download failed:',e1);}
+  // Method 2: open in new tab so user can Save As
+  try{
+    const w=window.open('','_blank');
+    if(w){w.document.open();w.document.write(generatedHTML);w.document.close();showDownloadToast('📄 Opened in new tab — press Ctrl+S / Cmd+S to save');}
+    else{showDownloadToast('⚠️ Please allow popups then try again',true);}
+  }catch(e2){showDownloadToast('⚠️ Could not download. Try the Copy button.',true);}
+}
+
+function showDownloadToast(msg,isErr){
+  let t=document.getElementById('dlToast');
+  if(!t){t=document.createElement('div');t.id='dlToast';t.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:'+(isErr?'#8b2a2a':'#2a5e3a')+';color:white;padding:10px 20px;border-radius:50px;font-size:13px;z-index:9999;font-family:DM Sans,sans-serif;box-shadow:0 4px 20px rgba(0,0,0,0.4);transition:opacity .4s;white-space:nowrap;max-width:90vw;text-align:center;';document.body.appendChild(t);}
+  t.style.background=isErr?'#8b2a2a':'#2a5e3a';
+  t.textContent=msg;t.style.opacity='1';
+  clearTimeout(t._to);t._to=setTimeout(()=>{t.style.opacity='0';},4000);
+}
+
+function copyHTML(){
+  navigator.clipboard.writeText(generatedHTML).then(()=>{
+    const btn=document.getElementById('copyBtn');
+    btn.textContent='✓ Copied!';btn.style.background='rgba(42,94,58,0.6)';
+    setTimeout(()=>{btn.textContent='⎘ Copy HTML';btn.style.background='';},2500);
+  }).catch(()=>showDownloadToast('⚠️ Copy failed — try Download instead',true));
+}
+
+function cvars(t){return`--bg:${t.bg};--p:${t.primary};--s:${t.secondary};--a:${t.accent};--c:${t.card};--b:${t.border};`;}
+function bs(t){return`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,500&display=swap');*{margin:0;padding:0;box-sizing:border-box;}:root{${cvars(t)}}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--a);min-height:100vh;overflow-x:hidden;-webkit-text-size-adjust:100%;}h1,h2,h3{font-family:'Playfair Display',serif;}button{-webkit-tap-highlight-color:transparent;}`;}
+
+function buildPage(id,t){return {quiz,timeline,letter,gallery,reasons,hug,story,countdown,apology,meter,hidden,ldr,proposal,booster,daily}[id](t);}
+
+function quiz(t){
+  const you=getVal('yourName')||'You',them=getVal('partnerName')||'Them';
+  const qs=[getVal('q1')||'Who loves whom more?',getVal('q2')||'Who is the cutest?',getVal('q3')||'Who misses the other more?'];
+  const fin=getVal('finalMsg')||'You both are crazy in love! 💕';
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Love Quiz</title><style>${bs(t)}body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;}.box{max-width:420px;width:100%;background:var(--c);border:1px solid var(--b);border-radius:22px;padding:30px 22px;animation:fi .6s ease;}@keyframes fi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}h1{font-size:26px;color:var(--p);margin-bottom:4px;}.sub{opacity:.55;margin-bottom:26px;font-size:13px;}.prog{display:flex;gap:8px;justify-content:center;margin-bottom:22px;}.dot{width:8px;height:8px;border-radius:50%;background:var(--b);transition:background .3s;}.dot.on{background:var(--p);}.qt{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:20px;line-height:1.4;color:var(--a);}.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}.ob{padding:11px 24px;border:2px solid var(--p);background:transparent;color:var(--a);border-radius:50px;cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;transition:all .25s;}.ob:hover,.ob:active{background:var(--p);color:white;transform:scale(1.05);}.res{display:none;animation:pop .5s ease;}@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}.rh{font-size:40px;margin-bottom:14px;animation:bounce 1s ease infinite alternate;}@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}.rm{font-size:21px;font-family:'Playfair Display',serif;color:var(--p);margin-bottom:6px;}.rn{opacity:.55;font-size:12px;}</style></head><body><div class="box"><h1>💘 Love Quiz</h1><p class="sub">${you} &amp; ${them}</p><div class="prog" id="pg">${qs.map((_,i)=>`<div class="dot${i===0?' on':''}" id="d${i}"></div>`).join('')}</div><div id="qc"><p class="qt" id="qt">${qs[0]}</p><div class="opts"><button class="ob" onclick="nx()">${you}</button><button class="ob" onclick="nx()">${them}</button></div></div><div class="res" id="res"><div class="rh">💕</div><p class="rm">${fin}</p><p class="rn">${you} &amp; ${them} — forever ✨</p></div></div><script>let c=0;const q=${JSON.stringify(qs)};function nx(){c++;document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i<c));if(c>=q.length){document.getElementById('qc').style.display='none';document.getElementById('res').style.display='block';}else document.getElementById('qt').textContent=q[c];}<\/script></body></html>`;
+}
+
+function timeline(t){
+  const you=getVal('yourName')||'Us',them=getVal('partnerName')||'You';
+  const items=[{i:'✨',t:'How We Met',tx:getVal('howMet')||'It started with a moment neither of us expected…'},{i:'💬',t:'First Chat',tx:getVal('firstChat')||'Words that changed everything.'},{i:'📅',t:'First Date',tx:getVal('firstDate')||'Nervous, excited, hoping time would stop.'},{i:'🌸',t:'Special Memory',tx:getVal('specialMemory')||'A moment we both keep returning to.'},{i:'💫',t:'Today',tx:getVal('today')||'And here we are. Still choosing each other.'}];
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Our Story</title><style>${bs(t)}body{padding:16px 14px 40px;}.hero{text-align:center;padding:44px 14px 22px;}.hero h1{font-size:34px;color:var(--p);margin-bottom:5px;}.hero p{opacity:.5;font-size:13px;}.tl{max-width:580px;margin:0 auto;position:relative;padding:10px 0 20px;}.tl::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--p),transparent);}.ti{display:flex;gap:14px;margin-bottom:28px;padding-left:10px;opacity:0;transform:translateY(18px);transition:all .55s ease;}.ti.vis{opacity:1;transform:translateY(0);}.tico{width:40px;height:40px;flex-shrink:0;background:var(--bg);border:2px solid var(--p);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;}.tco{background:var(--c);border:1px solid var(--b);border-radius:13px;padding:14px 16px;flex:1;}.tco h3{font-size:15px;color:var(--p);margin-bottom:5px;}.tco p{font-size:13px;line-height:1.65;opacity:.8;}</style></head><body><div class="hero"><h1>Our Story 📖</h1><p>${you} &amp; ${them}</p></div><div class="tl">${items.map((it,i)=>`<div class="ti" id="ti${i}"><div class="tico">${it.i}</div><div class="tco"><h3>${it.t}</h3><p>${it.tx.replace(/\n/g,'<br>')}</p></div></div>`).join('')}</div><script>const ob=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.15});document.querySelectorAll('.ti').forEach(el=>ob.observe(el));<\/script></body></html>`;
+}
+
+function letter(t){
+  const you=getVal('yourName')||'Someone',them=getVal('partnerName')||'You';
+  const pw=getVal('password')||'love',hint=getVal('passwordHint')||'Think of our most special date…';
+  const msg=getVal('loveMessage')||'My dearest,\n\nEvery word I have ever wanted to say to you lives in this letter…';
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secret Letter</title><style>${bs(t)}body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}.box{max-width:420px;width:100%;text-align:center;}.lt{display:none;}.lico{font-size:54px;margin-bottom:14px;animation:sway 2.5s ease-in-out infinite;}@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}h1{font-size:24px;color:var(--p);margin-bottom:5px;}.hint{opacity:.44;font-size:13px;margin-bottom:22px;font-style:italic;}.pw{width:100%;padding:11px 14px;background:var(--c);border:2px solid var(--b);border-radius:10px;color:var(--a);font-size:15px;text-align:center;outline:none;transition:border .2s;letter-spacing:4px;-webkit-appearance:none;}.pw:focus{border-color:var(--p);}.ubtn{margin-top:12px;width:100%;padding:12px;background:var(--p);border:none;border-radius:10px;color:white;font-size:14px;cursor:pointer;}.err{color:#ff8080;font-size:12px;margin-top:7px;display:none;}.lbody{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:28px 22px;text-align:left;animation:open .6s ease;}@keyframes open{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}.lg{font-family:'Playfair Display',serif;font-size:19px;color:var(--p);margin-bottom:14px;}.lt-text{font-size:14px;line-height:1.85;opacity:.85;white-space:pre-line;}.lsign{margin-top:18px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--p);}.hearts{font-size:26px;text-align:center;margin:14px 0;animation:bounce 1.2s ease infinite alternate;}@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}</style></head><body><div class="box"><div id="ls"><div class="lico">🔐</div><h1>A Secret Message</h1><p class="hint">${hint}</p><input class="pw" id="pwi" type="text" placeholder="Enter the secret…"/><button class="ubtn" onclick="tryUnlock()">Unlock 🗝️</button><p class="err" id="pwe">Hmm, not quite right. Try again 💭</p></div><div class="lt" id="lt"><div class="hearts">💌</div><div class="lbody"><p class="lg">To my dearest ${them},</p><p class="lt-text">${msg.replace(/</g,'&lt;')}</p><p class="lsign">— With all my love, ${you} 💕</p></div></div></div><script>function tryUnlock(){const v=document.getElementById('pwi').value.trim().toLowerCase();if(v===${JSON.stringify(pw.toLowerCase())}){document.getElementById('ls').style.display='none';document.getElementById('lt').style.display='block';}else{const e=document.getElementById('pwe');e.style.display='block';document.getElementById('pwi').value='';setTimeout(()=>e.style.display='none',2200);}}document.getElementById('pwi').addEventListener('keypress',e=>{if(e.key==='Enter')tryUnlock();});<\/script></body></html>`;
+}
+
+function gallery(t){
+  const you=getVal('yourName')||'Us',them=getVal('partnerName')||'You';
+  const title=getVal('galleryTitle')||'Our Favorite Memories 🌸';
+  const mems=[1,2,3,4,5,6].map(i=>getVal('mem'+i)).filter(Boolean);
+  const emojis=['🌸','💫','🌙','🦋','🌹','✨'];
+  const cols=['#e8647a','#9b78d4','#4a90c8','#4aab7a','#d4a017','#e07b39'];
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Memory Gallery</title><style>${bs(t)}body{padding:14px 12px 36px;}.hero{text-align:center;padding:40px 14px 26px;}.hero h1{font-size:32px;color:var(--p);margin-bottom:5px;}.hero p{opacity:.5;font-size:13px;}.grid{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}.card{background:var(--c);border:1px solid var(--b);border-radius:14px;overflow:hidden;opacity:0;transform:translateY(14px);transition:all .5s;}.card.vis{opacity:1;transform:translateY(0);}.card:active{transform:translateY(-4px);}.ci{height:120px;display:flex;align-items:center;justify-content:center;font-size:44px;}.cb{padding:10px 12px;}.cn{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--p);margin-bottom:2px;}.cb p{font-size:12px;line-height:1.55;opacity:.75;}</style></head><body><div class="hero"><h1>${title}</h1><p>${you} &amp; ${them}</p></div><div class="grid">${mems.map((m,i)=>`<div class="card" id="gc${i}"><div class="ci" style="background:linear-gradient(135deg,${cols[i%cols.length]}18,${cols[(i+2)%cols.length]}18)">${emojis[i%emojis.length]}</div><div class="cb"><div class="cn">Memory #${i+1}</div><p>${m}</p></div></div>`).join('')}</div><script>const ob=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.1});document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i*.07)+'s';ob.observe(c);});<\/script></body></html>`;
+}
+
+function reasons(t){
+  const you=getVal('yourName')||'Me',them=getVal('partnerName')||'You';
+  const closing=getVal('closingMsg')||'…and a million more reasons every day. 💫';
+  const list=(getVal('reasons')||'Your smile\nThe way you care\nYou make boring days fun').split('\n').filter(Boolean);
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>365 Reasons</title><style>${bs(t)}body{padding:14px;}.hero{text-align:center;padding:44px 14px 14px;}.hero h1{font-size:32px;color:var(--p);}.hero p{opacity:.5;margin-top:5px;font-size:13px;}.list{max-width:540px;margin:26px auto 46px;}.r{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;margin-bottom:9px;background:var(--c);border:1px solid var(--b);border-radius:11px;opacity:0;transform:translateX(-14px);transition:all .5s;}.r.vis{opacity:1;transform:translateX(0);}.rn{font-size:11px;color:var(--p);font-weight:500;min-width:72px;padding-top:1px;letter-spacing:1px;}.rt{font-size:14px;line-height:1.5;}.clos{text-align:center;padding:18px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--p);opacity:0;transition:opacity .5s;}.clos.vis{opacity:1;}</style></head><body><div class="hero"><h1>💌 Reasons I Love You</h1><p>From ${you} to ${them}</p></div><div class="list">${list.map((r,i)=>`<div class="r" id="r${i}"><span class="rn">Reason #${i+1}</span><span class="rt">${r}</span></div>`).join('')}<div class="clos" id="clos">${closing}</div></div><script>const ob=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.1});document.querySelectorAll('.r,.clos').forEach((el,i)=>{el.style.transitionDelay=(i*.05)+'s';ob.observe(el);});<\/script></body></html>`;
+}
+
+function hug(t){
+  const you=getVal('yourName')||'Someone',them=getVal('partnerName')||'You';
+  const main=getVal('mainMsg')||'If you are feeling sad, click the button below.';
+  const hugMsg=getVal('hugMsg')||'I wish I could hug you right now. You are loved more than you know. 💗';
+  const extra=getVal('extraNote')||'Distance is just a number when the heart is close.';
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Virtual Hug</title><style>${bs(t)}body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;}.box{max-width:380px;width:100%;}.ei{font-size:60px;margin-bottom:16px;display:block;}h1{font-size:24px;color:var(--p);margin-bottom:7px;}.mm{opacity:.7;font-size:14px;line-height:1.7;margin-bottom:26px;}.hbtn{padding:13px 34px;background:linear-gradient(135deg,var(--p),var(--s));border:none;border-radius:50px;color:white;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;}.hbtn:hover,.hbtn:active{transform:scale(1.07);}.hres{display:none;animation:ap .6s ease;}@keyframes ap{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}.hr{font-size:30px;letter-spacing:8px;margin-bottom:16px;animation:fl 1.5s ease-in-out infinite alternate;}@keyframes fl{from{transform:translateY(0)}to{transform:translateY(-10px)}}.hm{font-size:18px;font-family:'Playfair Display',serif;color:var(--a);line-height:1.6;margin-bottom:12px;}.ex{opacity:.48;font-style:italic;font-size:12px;}.from{margin-top:16px;color:var(--p);font-size:12px;}</style></head><body><div class="box"><div id="bef"><span class="ei">🫂</span><h1>Hey ${them}</h1><p class="mm">${main}</p><button class="hbtn" onclick="document.getElementById('bef').style.display='none';document.getElementById('hres').style.display='block'">💌 Send Me a Hug</button></div><div class="hres" id="hres"><div class="hr">💗 💕 💖</div><p class="hm">${hugMsg}</p><p class="ex">${extra}</p><p class="from">— always, ${you} 🌸</p></div></div></body></html>`;
+}
+
+function story(t){
+  const you=getVal('yourName')||'Us',them=getVal('partnerName')||'You';
+  const sc=getVal('scenario')||"It's our perfect date night. What do we do?";
+  const opts=[{l:getVal('opt1')||'Go for ice cream',r:getVal('res1')||'You chose ice cream! Classic us. Simple and magical.'},{l:getVal('opt2')||'Watch a movie',r:getVal('res2')||"Movie night means falling asleep on your shoulder. Perfect."},{l:getVal('opt3')||'Walk in the rain',r:getVal('res3')||'Walking in the rain, hand in hand. This is exactly love.'}];
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Love Story Game</title><style>${bs(t)}body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;}.box{max-width:440px;width:100%;}.si,.ri{animation:fade .6s ease;}.ri{display:none;}@keyframes fade{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}.ico{font-size:52px;margin-bottom:14px;}h1{font-size:24px;color:var(--p);margin-bottom:5px;}.names{opacity:.44;margin-bottom:22px;font-size:12px;}.sc{font-size:18px;font-family:'Playfair Display',serif;line-height:1.5;margin-bottom:22px;}.opts{display:flex;flex-direction:column;gap:9px;}.opt{padding:12px 20px;background:var(--c);border:2px solid var(--b);border-radius:11px;color:var(--a);font-size:14px;cursor:pointer;transition:all .22s;font-family:'DM Sans',sans-serif;text-align:left;}.opt:hover,.opt:active{border-color:var(--p);background:var(--p);color:white;}.re{font-size:44px;margin-bottom:13px;}.rt{font-size:16px;line-height:1.7;font-family:'Cormorant Garamond',serif;font-style:italic;}.replay{margin-top:20px;padding:8px 20px;background:transparent;border:1px solid var(--p);border-radius:50px;color:var(--p);cursor:pointer;font-size:12px;}.replay:hover,.replay:active{background:var(--p);color:white;}</style></head><body><div class="box"><div class="si" id="si"><div class="ico">🌙</div><h1>Date Night</h1><p class="names">${you} &amp; ${them}</p><p class="sc">${sc}</p><div class="opts">${opts.map((o,i)=>`<button class="opt" onclick="sh(${i})">${o.l}</button>`).join('')}</div></div><div class="ri" id="ri"><div class="re" id="re">💕</div><p class="rt" id="rt"></p><button class="replay" onclick="document.getElementById('si').style.display='block';document.getElementById('ri').style.display='none'">↩ Try another path</button></div></div><script>const R=${JSON.stringify(opts.map(o=>o.r))};const E=['🍦','🎬','☔'];function sh(i){document.getElementById('si').style.display='none';document.getElementById('re').textContent=E[i];document.getElementById('rt').textContent=R[i];document.getElementById('ri').style.display='block';}<\/script></body></html>`;
+}
+
+function countdown(t){
+  const you=getVal('yourName')||'Us',them=getVal('partnerName')||'You';
+  const ev=getVal('eventName')||'Our next meeting',tgt=getVal('targetDate')||'2025-12-31';
+  const msg=getVal('countdownMsg')||'Every second brings me closer to you…',af=getVal('afterMsg')||"The wait is over. Today is OUR day! 🎉";
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Countdown</title><style>${bs(t)}body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;}.box{max-width:460px;width:100%;}h1{font-size:30px;color:var(--p);margin-bottom:3px;}.ev{font-size:18px;font-family:'Cormorant Garamond',serif;font-style:italic;margin-bottom:5px;opacity:.8;}.names{opacity:.38;font-size:11px;margin-bottom:28px;}.timer{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}.unit{background:var(--c);border:1px solid var(--b);border-radius:13px;padding:16px 12px;min-width:72px;}.un{font-size:34px;font-family:'Playfair Display',serif;color:var(--p);line-height:1;}.ul{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.48;margin-top:4px;}.message{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;opacity:.58;}</style></head><body><div class="box"><h1>⏳ Counting Down</h1><p class="ev">${ev}</p><p class="names">${you} &amp; ${them}</p><div class="timer"><div class="unit"><div class="un" id="dd">--</div><div class="ul">Days</div></div><div class="unit"><div class="un" id="hh">--</div><div class="ul">Hours</div></div><div class="unit"><div class="un" id="mm">--</div><div class="ul">Mins</div></div><div class="unit"><div class="un" id="ss">--</div><div class="ul">Secs</div></div></div><p class="message" id="cm">${msg}</p></div><script>const tg=new Date('${tgt}T00:00:00');const af=${JSON.stringify(af)};function u(){const n=new Date();const d=tg-n;if(d<=0){['dd','hh','mm','ss'].forEach(i=>document.getElementById(i).textContent='🎉');document.getElementById('cm').textContent=af;return;}const p=n=>String(n).padStart(2,'0');document.getElementById('dd').textContent=p(Math.floor(d/86400000));document.getElementById('hh').textContent=p(Math.floor(d%86400000/3600000));document.getElementById('mm').textContent=p(Math.floor(d%3600000/60000));document.getElementById('ss').textContent=p(Math.floor(d%60000/1000));}u();setInterval(u,1000);<\/script></body></html>`;
+}
+
+function apology(t){
+  const you=getVal('yourName')||'Someone',them=getVal('partnerName')||'You';
+  const op=getVal('openLine')||'I have something to tell you…',rea=getVal('reason')||'I said things I did not mean…';
+  const sor=getVal('apologyMsg')||'I am truly sorry, from the bottom of my heart.',cl=getVal('closingLine')||'You mean too much to me to ever lose.';
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I'm Sorry</title><style>${bs(t)}body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;}.box{max-width:400px;width:100%;}.sc{display:none;animation:fi .65s ease;}.sc.on{display:block;}@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.ei{font-size:55px;margin-bottom:16px;}h1{font-size:22px;color:var(--p);margin-bottom:9px;}p{font-size:13px;line-height:1.8;opacity:.8;margin-bottom:18px;}.nb{padding:11px 28px;background:var(--p);border:none;border-radius:50px;color:white;font-size:13px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}.nb:hover,.nb:active{opacity:.85;transform:scale(1.05);}.fm{font-family:'Playfair Display',serif;font-size:21px;color:var(--p);margin:14px 0;}.cl{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;opacity:.72;}</style></head><body><div class="box"><div class="sc on" id="s1"><div class="ei">🌸</div><h1>${op}</h1><p>To my dearest ${them}…</p><button class="nb" onclick="go(2)">Continue →</button></div><div class="sc" id="s2"><div class="ei">💔</div><h1>I was wrong.</h1><p>${rea.replace(/\n/g,'<br>')}</p><button class="nb" onclick="go(3)">Continue →</button></div><div class="sc" id="s3"><div class="ei">🙏</div><p class="fm">I'm sorry.</p><p>${sor.replace(/\n/g,'<br>')}</p><button class="nb" onclick="go(4)">Continue →</button></div><div class="sc" id="s4"><div class="ei">💗</div><p class="cl">${cl}</p><p style="margin-top:12px;opacity:.38;font-size:11px">— ${you}</p></div></div><script>function go(n){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.getElementById('s'+n).classList.add('on');}<\/script></body></html>`;
+}
+
+function meter(t){
+  const you=getVal('yourName')||'Us',them=getVal('partnerName')||'You';
+  const mt=getVal('meterTitle')||'Official Love Level Detector™',bt=getVal('btnText')||'Check Our Love Level 💘';
+  const wm=getVal('warningMsg')||'⚠️ Warning: Love level dangerously high. No known cure.',ff=getVal('funFact')||'Scientists confirm: this love breaks all records. 🏆';
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Love Meter</title><style>${bs(t)}body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;}.box{max-width:380px;width:100%;}.ico{font-size:54px;margin-bottom:13px;}h1{font-size:22px;color:var(--p);margin-bottom:3px;}.names{opacity:.38;font-size:12px;margin-bottom:26px;}.track{height:24px;background:rgba(255,255,255,0.06);border:1px solid var(--b);border-radius:50px;overflow:hidden;margin-bottom:7px;}.fill{height:100%;width:0%;border-radius:50px;background:linear-gradient(90deg,var(--p),var(--s));transition:width .1s;}.pct{font-size:18px;font-family:'Playfair Display',serif;color:var(--p);height:22px;margin-bottom:20px;}.cb{padding:12px 30px;background:linear-gradient(135deg,var(--p),var(--s));border:none;border-radius:50px;color:white;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;}.cb:hover,.cb:active{transform:scale(1.06);}.cb:disabled{opacity:.5;cursor:not-allowed;}.res{display:none;margin-top:20px;animation:pop .5s ease;}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}.bn{font-size:46px;font-family:'Playfair Display',serif;color:var(--p);margin-bottom:7px;}.wm{font-size:15px;font-weight:500;color:var(--p);margin-bottom:5px;}.ff{font-style:italic;opacity:.52;font-size:12px;}</style></head><body><div class="box"><div class="ico">💯</div><h1>${mt}</h1><p class="names">${you} &amp; ${them}</p><div class="track"><div class="fill" id="fill"></div></div><div class="pct" id="pct">0%</div><button class="cb" id="cb" onclick="run()">${bt}</button><div class="res" id="res"><div class="bn">1000%</div><p class="wm">${wm}</p><p class="ff">${ff}</p></div></div><script>function run(){document.getElementById('cb').disabled=true;const st=[10,25,45,62,78,89,96,100,1000];let i=0;const iv=setInterval(()=>{if(i<st.length){const p=st[i++];document.getElementById('fill').style.width=Math.min(p,100)+'%';document.getElementById('pct').textContent=p+'%';}else{clearInterval(iv);document.getElementById('res').style.display='block';}},300);}<\/script></body></html>`;
+}
+
+function hidden(t){
+  const you=getVal('yourName')||'Someone',them=getVal('partnerName')||'You';
+  const mt=getVal('mainTitle')||'A Simple Page For You ✨';
+  const secrets=[{sym:'♥',msg:getVal('secret1')||'You are the best thing that ever happened to me.'},{sym:'✦',msg:getVal('secret2')||"I still get butterflies when I see your name."},{sym:'❋',msg:getVal('secret3')||'I choose you. Every single day.'},{sym:'★',msg:getVal('secret4')||'This was made just for you. With all my love.'}];
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hidden Surprise</title><style>${bs(t)}body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:28px 18px;text-align:center;}h1{font-size:26px;color:var(--p);margin-bottom:5px;}.sub{opacity:.44;margin-bottom:7px;font-size:12px;}.hint{font-style:italic;opacity:.28;font-size:12px;margin-bottom:30px;}.syms{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-bottom:28px;}.sb{font-size:34px;cursor:pointer;background:none;border:none;padding:13px;border-radius:50%;transition:all .3s;}.sb:hover,.sb:active{transform:scale(1.25) rotate(15deg);filter:drop-shadow(0 0 9px var(--p));}.sb.hit{animation:hp .4s ease;}@keyframes hp{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}.panel{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:20px 22px;max-width:380px;width:100%;min-height:68px;display:flex;align-items:center;justify-content:center;}.pm{font-family:'Playfair Display',serif;font-size:17px;color:var(--a);line-height:1.6;opacity:0;transition:opacity .4s;}.pm.show{opacity:1;}.cnt{font-size:10px;opacity:.26;margin-top:12px;letter-spacing:2px;}</style></head><body><h1>${mt}</h1><p class="sub">For ${them}, from ${you}</p><p class="hint">💭 Tap the symbols to discover hidden messages…</p><div class="syms">${secrets.map((s,i)=>`<button class="sb" id="sb${i}" onclick="rev(${i})">${s.sym}</button>`).join('')}</div><div class="panel"><p class="pm show" id="pm">Tap any symbol above ✨</p></div><p class="cnt" id="cnt">0 of ${secrets.length} found</p><script>const M=${JSON.stringify(secrets.map(s=>s.msg))};let f=new Set();function rev(i){f.add(i);const b=document.getElementById('sb'+i);b.classList.add('hit');const m=document.getElementById('pm');m.classList.remove('show');setTimeout(()=>{m.textContent=M[i];m.classList.add('show');},120);document.getElementById('cnt').textContent=f.size+' of ${secrets.length} found';setTimeout(()=>b.classList.remove('hit'),500);}<\/script></body></html>`;
+}
+
+function ldr(t){
+  const you=getVal('yourName')||'Me',yc=getVal('yourCity')||'City 1';
+  const them=getVal('partnerName')||'You',tc=getVal('partnerCity')||'City 2';
+  const tz1=getVal('yourTimezone')||'Asia/Kolkata',tz2=getVal('partnerTimezone')||'Europe/London';
+  const dm=getVal('distanceMsg')||'Even though miles separate us, every moment I think of you feels like home.';
+  const qs=['Distance means so little when someone means so much.','I carry your heart with me.','Every mile is worth it for you.','You are home, no matter where you are.'];
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Long Distance Love</title><style>${bs(t)}body{padding:14px 12px 36px;}.hero{text-align:center;padding:40px 14px 20px;}.hero h1{font-size:30px;color:var(--p);}.hero p{opacity:.44;margin-top:5px;font-size:12px;}.dm{max-width:460px;margin:0 auto 28px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;opacity:.68;line-height:1.8;}.clocks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:30px;}.cc{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:22px 18px;text-align:center;min-width:140px;flex:1;max-width:200px;}.cy{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--p);margin-bottom:5px;}.cn{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:10px;}.ct{font-size:30px;font-family:'Playfair Display',serif;color:var(--p);}.sep{font-size:24px;display:flex;align-items:center;color:var(--p);opacity:.3;}.qs{max-width:460px;margin:0 auto;}.q{padding:12px 16px;margin-bottom:8px;background:var(--c);border-left:3px solid var(--p);border-radius:7px;font-style:italic;font-size:13px;opacity:.68;}</style></head><body><div class="hero"><h1>🌍 Connected By Love</h1><p>${you} &amp; ${them}</p></div><p class="dm">${dm}</p><div class="clocks"><div class="cc"><div class="cy">${yc}</div><div class="cn">${you}</div><div class="ct" id="t1">--:--</div></div><div class="sep">♥</div><div class="cc"><div class="cy">${tc}</div><div class="cn">${them}</div><div class="ct" id="t2">--:--</div></div></div><div class="qs">${qs.map(q=>`<div class="q">"${q}"</div>`).join('')}</div><script>function tick(){const f=(tz)=>new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',timeZone:tz});try{document.getElementById('t1').textContent=f(${JSON.stringify(tz1)});}catch(e){}try{document.getElementById('t2').textContent=f(${JSON.stringify(tz2)});}catch(e){}}tick();setInterval(tick,30000);<\/script></body></html>`;
+}
+
+function proposal(t){
+  const you=getVal('yourName')||'Someone',them=getVal('partnerName')||'You';
+  const intro=getVal('introMsg')||'From the moment I met you, something changed. Something quiet and certain and good.';
+  const mem=getVal('memories')||'There was this one moment — I looked at you and everything clicked.';
+  const q=getVal('question')||'Will you be my girlfriend? 💍',yes=getVal('yesMsg')||'YES!! You just made me the happiest person in the world! 🥹💕';
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proposal</title><style>${bs(t)}body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;}.box{max-width:420px;width:100%;}.sc{display:none;animation:fi .65s ease;}.sc.on{display:block;}@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.ei{font-size:58px;margin-bottom:16px;}h1{font-size:22px;color:var(--p);margin-bottom:9px;}p{font-size:13px;line-height:1.8;opacity:.82;margin-bottom:20px;}.nb{padding:11px 28px;background:var(--p);border:none;border-radius:50px;color:white;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .25s;margin:4px;}.nb:hover,.nb:active{opacity:.85;transform:scale(1.06);}.nb2{background:var(--s);}.qt{font-family:'Playfair Display',serif;font-size:22px;color:var(--p);margin-bottom:22px;}.ym{font-family:'Playfair Display',serif;font-size:19px;color:var(--p);margin-bottom:9px;}.hb{font-size:36px;animation:bounce .8s ease infinite alternate;margin-bottom:16px;}@keyframes bounce{from{transform:scale(1)}to{transform:scale(1.18)}}</style></head><body><div class="box"><div class="sc on" id="p1"><div class="ei">💌</div><h1>Dear ${them},</h1><p>${intro.replace(/\n/g,'<br>')}</p><button class="nb" onclick="go(2)">Continue →</button></div><div class="sc" id="p2"><div class="ei">💭</div><h1>A Memory</h1><p>${mem.replace(/\n/g,'<br>')}</p><button class="nb" onclick="go(3)">Continue →</button></div><div class="sc" id="p3"><div class="ei">💍</div><p class="qt">${q}</p><button class="nb" onclick="go(4)">YES 💗</button><button class="nb nb2" onclick="go(4)">YES!!! 🥹</button></div><div class="sc" id="p4"><div class="hb">💖</div><p class="ym">${yes.replace(/\n/g,'<br>')}</p><p style="opacity:.38;font-size:11px">— ${you} 🌸</p></div></div><script>function go(n){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.getElementById('p'+n).classList.add('on');}<\/script></body></html>`;
+}
+
+function booster(t){
+  const you=getVal('yourName')||'Someone',them=getVal('partnerName')||'You';
+  const op=getVal('openLine')||'If today was hard, this is for you. 🌸';
+  const list=(getVal('compliments')||'You are stronger than you think\nYou light up every room').split('\n').filter(Boolean);
+  const cl=getVal('closingHug')||'No matter what today was like, tomorrow I am still here. Still yours. 💛';
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mood Booster</title><style>${bs(t)}body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;}.box{max-width:400px;width:100%;}.bef,.aft{animation:fi .6s ease;}.aft{display:none;}@keyframes fi{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}.si{font-size:55px;margin-bottom:14px;animation:sp 4s linear infinite;}@keyframes sp{from{transform:rotate(0)}to{transform:rotate(360deg)}}h1{font-size:24px;color:var(--p);margin-bottom:7px;}.op{font-size:14px;opacity:.7;line-height:1.7;margin-bottom:24px;}.bbtn{padding:12px 32px;background:linear-gradient(135deg,var(--p),var(--s));border:none;border-radius:50px;color:white;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;}.bbtn:hover,.bbtn:active{transform:scale(1.07);}.comps{text-align:left;margin-bottom:18px;}.comp{padding:10px 14px;background:var(--c);border:1px solid var(--b);border-radius:10px;margin-bottom:7px;font-size:13px;opacity:0;transform:translateX(-14px);transition:all .4s;}.comp.in{opacity:1;transform:translateX(0);}.comp::before{content:'✦ ';color:var(--p);}.cm{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--p);margin:14px 0 7px;line-height:1.7;}.fr{opacity:.38;font-size:11px;}</style></head><body><div class="box"><div class="bef" id="bef"><div class="si">☀️</div><h1>Hey ${them},</h1><p class="op">${op}</p><button class="bbtn" onclick="boost()">💛 Send Me Sunshine</button></div><div class="aft" id="aft"><div style="font-size:42px;margin-bottom:12px">🌟</div><h1>Just for you ✨</h1><div class="comps" id="cl">${list.map((c,i)=>`<div class="comp" id="c${i}">${c}</div>`).join('')}</div><p class="cm">${cl}</p><p class="fr">— always, ${you} 💛</p></div></div><script>function boost(){document.getElementById('bef').style.display='none';document.getElementById('aft').style.display='block';document.querySelectorAll('.comp').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*160));}<\/script></body></html>`;
+}
+
+function daily(t){
+  const you=getVal('yourName')||'Someone',them=getVal('partnerName')||'You';
+  const hd=getVal('headerMsg')||'A little something for you, every day. 💌';
+  const list=(getVal('messages')||'You matter to me.\nYou make life brighter.\nI am lucky to have you.').split('\n').filter(Boolean);
+  return`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily Love</title><style>${bs(t)}body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;}.box{max-width:400px;width:100%;}.db{background:var(--c);border:1px solid var(--b);border-radius:50px;display:inline-block;padding:5px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--p);margin-bottom:18px;}h1{font-size:24px;color:var(--p);margin-bottom:5px;}.hd{opacity:.48;margin-bottom:30px;font-size:13px;}.mc{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:28px 22px;margin-bottom:18px;animation:ci .5s ease;}@keyframes ci{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}.mt{font-family:'Playfair Display',serif;font-size:21px;line-height:1.5;color:var(--a);}.mn{font-size:10px;letter-spacing:2px;color:var(--p);opacity:.48;margin-top:9px;}.rb{padding:9px 26px;background:transparent;border:1px solid var(--p);border-radius:50px;color:var(--p);font-size:12px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}.rb:hover,.rb:active{background:var(--p);color:white;}.fr{opacity:.28;font-size:11px;margin-top:16px;}</style></head><body><div class="box"><div class="db" id="dl">Today</div><h1>For ${them} 💌</h1><p class="hd">${hd}</p><div class="mc" id="mc"><p class="mt" id="mt"></p><p class="mn" id="mn"></p></div><button class="rb" onclick="nx()">✦ Next Message</button><p class="fr">— with love, ${you}</p></div><script>const M=${JSON.stringify(list)};let idx=new Date().getDay()%M.length;function show(){const c=document.getElementById('mc');c.style.animation='none';c.offsetHeight;c.style.animation='ci .5s ease';document.getElementById('mt').textContent=M[idx];document.getElementById('mn').textContent='Message '+(idx+1)+' of '+M.length;}function nx(){idx=(idx+1)%M.length;show();}const d=new Date();document.getElementById('dl').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});show();<\/script></body></html>`;
+}
+</script>
+</body>
+</html>
